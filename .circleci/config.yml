@@ -3,25 +3,14 @@ version: 2.1
 jobs:
   build:
     docker:
-      - image: cimg/base:stable
+      - image: cimg/openjdk:17.0
     steps:
       - checkout
-
       - run:
-          name: Print welcome message
-          command: |
-            echo "Hello from CircleCI 🚀"
-            echo "Build started successfully"
-
-      - run:
-          name: Show system info
-          command: |
-            uname -a
-            pwd
-            ls -la
+          name: Build with Maven
+          command: mvn clean install
 
 workflows:
   build_and_test:
     jobs:
       - build
-
